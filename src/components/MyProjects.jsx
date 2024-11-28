@@ -105,7 +105,19 @@ export function MyProjects(props) {
                 }}
                 transition={{
                     duration: 0.5,
-                    ease: [0.43, 0.13, 0.28, 0.95]
+                    ease: [0.43, 0.13, 0.28, 0.95],
+                }}
+                onAnimationComplete = {() => {
+                    if (section === 2) {
+                        setTimeout(
+                            () => {
+                                document.getElementById("video-container").style.opacity = "1"
+                            }, 1000
+                        )
+                    }
+                    else {
+                        document.getElementById("video-container").style.opacity = "0"
+                    }
                 }}
         >
                 <motion.group

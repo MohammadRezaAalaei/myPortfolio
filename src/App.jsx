@@ -3,7 +3,6 @@ import { OrbitControls, Scroll, ScrollControls, useProgress } from "@react-three
 import { Experience } from "./components/Experience";
 import Interface from "./components/Interface";
 import { Suspense, useEffect, useState } from "react";
-import { ScrollManager } from "./components/ScrollManager";
 import { Menu } from "./components/Menu";
 import { MotionConfig } from "framer-motion";
 import { framerMotionConfig } from "./FramerMotionConfig";
@@ -41,8 +40,7 @@ function App() {
           shadows
           camera={{ position: [6, 2.5, -10], fov: 30 }}
         >
-          <ScrollControls pages={4}>
-            <ScrollManager section={section} onSectionChange={setSection} setIsAnimating={setIsAnimating}/>
+          <ScrollControls pages={1}>
                 
                 <Experience section={section} menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} setVideoPosition={setVideoPosition} setScreenWidth={setScreenWidth} projectsLength={projectsLength}/>
             <Scroll html>

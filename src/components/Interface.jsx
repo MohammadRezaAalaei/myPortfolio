@@ -205,9 +205,10 @@ const Videos = (props) => {
         className={`m-0 p-0 absolute  ${section === 2 && !isAnimating? "block": "hidden"}`}
         id='video-container'
         style={{
+          opacity: "0",
           width: screenWidth+"px",
           left: `${videoPosition.x}px`,
-          top: `${videoPosition.y + window.innerHeight * 2}px`,
+          top: `${videoPosition.y + window.innerHeight * 0}px`,
         }}
       >
         {projectsState.findIndex(project=>project) === -1? 
@@ -320,33 +321,32 @@ function Interface(props) {
     screenWidth,
   } = props;
   
-  // useEffect(() => {
-  //   const observerOptions = {
-  //     root: null, // Relative to the viewport
-  //     threshold: 0.5, // Trigger when 50% of the section is in view
-  //   };
-  //   const sections = Array.from(document.querySelectorAll('.sectionClass'));
+  useEffect(() => {
+    const observerOptions = {
+      root: null, // Relative to the viewport
+      threshold: 0.5, // Trigger when 50% of the section is in view
+    };
+    const sections = Array.from(document.querySelectorAll('.sectionClass'));
 
-  //   const observer = new IntersectionObserver((entries) => {
-  //     entries.forEach((entry) => {
-  //       if (entry.isIntersecting) {
-  //         const sectionIndex = sections.indexOf(entry.target);
-  //         console.log('Section in view:', entry.target);
-  //         setSection(sectionIndex)
-  //         // You can set the current section based on the entry.target here
-  //       }
-  //     });
-  //   }, observerOptions);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const sectionIndex = sections.indexOf(entry.target);
+          setSection(sectionIndex)
+          // You can set the current section based on the entry.target here
+        }
+      });
+    }, observerOptions);
 
     
-  //   // Observe each section
-  //   sections.forEach((section) => observer.observe(section));
+    // Observe each section
+    sections.forEach((section) => observer.observe(section));
 
-  //   return () => {
-  //     // Cleanup observer
-  //     observer.disconnect();
-  //   };
-  // }, []);
+    return () => {
+      // Cleanup observer
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div className="sectionsContainer w-screen">

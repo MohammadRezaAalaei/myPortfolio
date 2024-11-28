@@ -70,7 +70,6 @@ export const Experience = (props) => {
     if (section!==2) {
       setProjectsState(Array(projectsLength).fill(false))
     }
-    console.log(section)
   }, [section])
 
   useEffect(() => {

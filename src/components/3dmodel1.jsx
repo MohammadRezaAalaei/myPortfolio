@@ -38,26 +38,26 @@ export function Model1(props) {
     
   }, [actions, animations]);
 
-  useEffect(() => {
-    if (section === 0) {
-      actions["falling"].reset().fadeOut(0.5)
-      actions["standing2"].reset().fadeOut(0.5)
-      actions["typing"].reset().fadeIn(0.5).play()
-    }
-    else if (section === 1) {
-      actions["standing2"].reset().fadeOut(0.5)
-      actions["typing"].reset().fadeOut(0.5)
-      actions["falling"].reset().fadeIn(0.5).play()
-    }
-    else if (section === 2) {
-      setTimeout(() => {
-        actions["typing"].reset().fadeOut(0.5)
-        actions["falling"].reset().fadeOut(0.5)
-        actions["standing2"].reset().fadeIn(0.5).play()
+  // useEffect(() => {
+  //   if (section === 0) {
+  //     actions["falling"].reset().fadeOut(0.5)
+  //     actions["standing2"].reset().fadeOut(0.5)
+  //     actions["typing"].reset().fadeIn(0.5).play()
+  //   }
+  //   else if (section === 1) {
+  //     actions["standing2"].reset().fadeOut(0.5)
+  //     actions["typing"].reset().fadeOut(0.5)
+  //     actions["falling"].reset().fadeIn(0.5).play()
+  //   }
+  //   else if (section === 2) {
+  //     setTimeout(() => {
+  //       actions["typing"].reset().fadeOut(0.5)
+  //       actions["falling"].reset().fadeOut(0.5)
+  //       actions["standing2"].reset().fadeIn(0.5).play()
 
-      }, 1000);
-    }
-  },[section])
+  //     }, 1000);
+  //   }
+  // },[section])
   return (
     <group ref={group} {...props} dispose={null}>
       <group name="Scene">
