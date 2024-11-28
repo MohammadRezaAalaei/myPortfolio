@@ -180,7 +180,7 @@ export function MyProjects(props) {
                 <motion.mesh geometry={nodes.minimalSurface.geometry}
                     animate = {{
                         y: projectsState.findIndex(item => item) === 6? 0.9: 1,
-                        scale: projectsState.findIndex(item => item) === 6? 1: 0
+                        scale: projectsState.findIndex(item => item) === 6? 0.9: 0
                     }}
                 >
                     <HolographicMaterial/>
@@ -209,7 +209,7 @@ export function MyProjects(props) {
                 <motion.mesh geometry={nodes.wardrobe.geometry} position={[0.247, 0.214, 0.059]}
                         animate = {{
                             y: projectsState.findIndex(item => item) === 1? 1: 1,
-                            scale: projectsState.findIndex(item => item) === 1? 0.36: 0
+                            scale: projectsState.findIndex(item => item) === 1? 0.34: 0
                         }}
                 >
                     <HolographicMaterial enableBlinking = {false} blinkFresnelOnly = {false} enableAdditive = {false}/>

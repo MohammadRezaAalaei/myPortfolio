@@ -18,7 +18,7 @@ function App() {
   const [menuOpened, setMenuOpened] = useState(false);
   const [clickStates, setClickStates] = useState(Array(6).fill(false));
   const [projectsState, setProjectsState] = useState(Array(projectsLength).fill(false)); 
-
+  const [isMuted, setIsMuted] = useState(true)
 
   const [isLoaded, setIsLoaded] = useState(false)
 
@@ -44,7 +44,7 @@ function App() {
                 
                 <Experience section={section} menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} setVideoPosition={setVideoPosition} setScreenWidth={setScreenWidth} projectsLength={projectsLength}/>
             <Scroll html>
-               <Interface menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} videoPosition={videoPosition} section={section} setSection={setSection} isAnimating={isAnimating} screenWidth={screenWidth} />
+               <Interface menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} videoPosition={videoPosition} section={section} setSection={setSection} isAnimating={isAnimating} screenWidth={screenWidth} isMuted={isMuted} setIsMuted={setIsMuted} />
             </Scroll>
           </ScrollControls>
         </Canvas>
@@ -52,8 +52,12 @@ function App() {
           onSectionChange={setSection}
           menuOpened={menuOpened}
           setMenuOpened={setMenuOpened}
+          isMuted={isMuted}
+          setIsMuted={setIsMuted}
         />
       </MotionConfig>
+
+
     </div>
   );
 }

@@ -12,19 +12,32 @@ const MenuButton = (props) => {
 }
 
 export const Menu = (props) => {
-    const {onSectionChange, menuOpened, setMenuOpened} = props;
+    const {onSectionChange, menuOpened, setMenuOpened, isMuted, setIsMuted} = props;
     const imgSize = "w-10 h-10"
     return (
-        <>
-            <button className="z-20 fixed top-4 right-4 md:top-12 md:right-12 p-3 xl:h-12 xl:w-12 bg-red-500 w-11 h-11 rounded-md"
-            onClick={ () => {setMenuOpened(!menuOpened)}}>
-                <div className={`bg-white h-1 rounded-md w-full transition-all ${menuOpened ? "rotate-45 translate-y-1": ""}`}
-                />
-                <div className={`bg-white h-1 rounded-md w-full my-1 xl:my-1.5 ${menuOpened ? "hidden": ""}`}/>
+        <>  
+            <div className="z-20 fixed top-4 right-4 md:top-12 md:right-12 p-3 flex flex-row">
 
-               <div className={`bg-white h-1 rounded-md w-full transition-all ${menuOpened ? "-rotate-45": ""}`}
-                />
-            </button>
+
+                <div className="mr-2">
+                    <button className="xl:h-12 xl:w-12 bg-red-500 w-11 h-11 rounded-md flex justify-center items-center"
+                    onClick={() => {setIsMuted(!isMuted)}}
+                    >
+                        <img src= {isMuted? "./muted.png": "./speaker.png"} className = "w-4/5 h-4/5"/>
+                    </button>
+                </div>
+                <div>
+                    <button className="p-3 xl:h-12 xl:w-12 bg-red-500 w-11 h-11 rounded-md"
+                    onClick={ () => {setMenuOpened(!menuOpened)}}>
+                        <div className={`bg-white h-1 rounded-md w-full transition-all ${menuOpened ? "rotate-45 translate-y-1": ""}`}
+                        />
+                        <div className={`bg-white h-1 rounded-md w-full my-1 xl:my-1.5 ${menuOpened ? "hidden": ""}`}/>
+
+                    <div className={`bg-white h-1 rounded-md w-full transition-all ${menuOpened ? "-rotate-45": ""}`}
+                        />
+                    </button>
+                </div>
+            </div>
             <div className={`z-10 fixed top-0 right-0 bottom-0 bg-white transition-all overflow-hidden flex flex-col ${menuOpened? "w-full md:w-80": "w-0"}`}>
                 <div className="flex-1 flex item-start justify-center flex-col gap-6 xl:gap-10 p-8">
                     <MenuButton label="About" onClick={() => {onSectionChange(0)}}/>

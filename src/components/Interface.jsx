@@ -6,6 +6,7 @@ import ProjectCard from './projectsCard.jsx';
 import { video } from 'framer-motion/client';
 import { useThree } from '@react-three/fiber';
 import ContactForm from './Contact.jsx';
+import Player from '@vimeo/player';
 
 const Section = (props) => {
     const children = props.children;
@@ -184,7 +185,7 @@ const SkillsSection = (props) => {
 
 
 const Videos = (props) => {
-  const {videoPosition, projectsState, section, isAnimating, screenWidth} = props;
+  const {videoPosition, projectsState, section, isAnimating, screenWidth, isMuted, audioRef3} = props;
   const {viewport} = useThree()
   const projectsRatio =  Math.min(1, Math.max(0.3, (viewport.width / 9) ** 0.43))
   const max768 = window.innerWidth < 768
@@ -193,6 +194,21 @@ const Videos = (props) => {
   const max4K = window.innerWidth <= 2560
   const min4K = window.innerWidth > 2560
   const videoRef = useRef(0)
+  const iframeRef = useRef(null)
+  const getVideoSrc = () => {
+    const index = projectsState.findIndex((project) => project);
+    const videoUrls = [
+      "https://player.vimeo.com/video/1032843667",
+      "https://player.vimeo.com/video/1033828902",
+      "https://player.vimeo.com/video/1032831914",
+      "https://player.vimeo.com/video/1033828120",
+      "https://player.vimeo.com/video/1032862037",
+      "https://player.vimeo.com/video/1032879488",
+      "https://player.vimeo.com/video/1032878510",
+    ];
+    return `${videoUrls[index]}?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&autoplay=1`;
+  };
+  
   useEffect(() => {
     if (section === 2 && videoRef.current) {
       // Reset the video to the start and play it
@@ -200,6 +216,34 @@ const Videos = (props) => {
       videoRef.current.play();
     }
   }, [section])
+
+  useEffect(() => {
+    let project = projectsState.findIndex(project=>project)
+    if (project !== -1) {
+      audioRef3.current.pause();
+      audioRef3.current.currentTime = 0
+    }
+  }, [projectsState])
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (iframe) {
+      const player = new Player(iframe);
+      if (isMuted) {
+
+        // Mute the video
+        player.setVolume(0).catch((error) => {
+          console.error("Error muting the video:", error);
+        });
+      }
+      else {
+        player.setVolume(1).catch((error) => {
+          console.error("Error muting the video:", error);
+        });
+      }
+
+    }
+  }, [isMuted])
   return(
       <div
         className={`m-0 p-0 absolute  ${section === 2 && !isAnimating? "block": "hidden"}`}
@@ -221,34 +265,12 @@ const Videos = (props) => {
           />
           :
           <iframe
-            src={(() => {
-              if (projectsState.findIndex(project=>project) === 0) {
-                return "https://player.vimeo.com/video/1032843667?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              else if (projectsState.findIndex(project=>project) === 1) {
-                return "https://player.vimeo.com/video/1033828902?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              else if (projectsState.findIndex(project=>project) === 2) {
-                return "https://player.vimeo.com/video/1032831914?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              else if (projectsState.findIndex(project=>project) === 3) {
-                return "https://player.vimeo.com/video/1033828120?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              
-              else if (projectsState.findIndex(project=>project) === 4) {
-                return "https://player.vimeo.com/video/1032862037?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              else if (projectsState.findIndex(project=>project) === 5) {
-                return "https://player.vimeo.com/video/1032879488?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-              else if (projectsState.findIndex(project=>project) === 6) {
-                return "https://player.vimeo.com/video/1032878510?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&title=0&byline=0&portrait=0&autoplay=1"
-              }
-            })()}
+            ref={iframeRef}
+            src={getVideoSrc()}
             className="w-full aspect-video"
-            title="YouTube video player"
+            title="Vimeo video player"
             frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture autoplay"
+            allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
           ></iframe>
         }
@@ -257,7 +279,7 @@ const Videos = (props) => {
 }
 
 const ProjectsSection = (props) => {
-  const {projectsState, setProjectsState} = props
+  const {projectsState, setProjectsState, section} = props
   return (
     <Section>
     <div className='min-h-full w-full justify-center items-end flex'>
@@ -271,6 +293,7 @@ const ProjectsSection = (props) => {
               description={project.description} 
               details={project.details} 
               index={project.index}
+              section={section}
             />
           ))
         ))}
@@ -319,7 +342,83 @@ function Interface(props) {
     setSection,
     isAnimating,
     screenWidth,
+    isMuted,
+    setIsMuted
   } = props;
+  
+  const audioRef1 = useRef()
+  const audioRef2 = useRef()
+  const audioRef3 = useRef()
+  const [userInteracted, setUserInteracted] = useState(false)
+  useEffect(() => {
+      const playAudioOnInteraction = () => {
+        setIsMuted(false)
+        setUserInteracted(true)
+        const audio = audioRef1.current;
+
+        audio.play()
+          .then(() => {
+            console.log('Audio started playing');
+          })
+          .catch(err => {
+            console.error('Playback failed:', err);
+          });
+
+        // Remove the event listener after the first interaction
+        document.removeEventListener('click', playAudioOnInteraction);
+        document.removeEventListener('keydown', playAudioOnInteraction);
+        document.removeEventListener('touchstart', playAudioOnInteraction);
+      };
+
+      // Attach event listeners for user interaction
+      document.addEventListener('click', playAudioOnInteraction);
+      document.addEventListener('keydown', playAudioOnInteraction);
+      document.addEventListener('touchstart', playAudioOnInteraction);
+
+      // Cleanup event listeners on unmount
+      return () => {
+        document.removeEventListener('click', playAudioOnInteraction);
+        document.removeEventListener('keydown', playAudioOnInteraction);
+        document.removeEventListener('touchstart', playAudioOnInteraction);
+      };
+    }, []);
+
+  useEffect(() => {
+    if (isMuted) {
+      audioRef1.current.muted = true;
+      audioRef2.current.muted = true;
+      audioRef3.current.muted = true;
+    } else {
+      audioRef1.current.muted = false;
+      audioRef2.current.muted = false;
+      audioRef3.current.muted = false;
+    }
+  }
+  , [isMuted])
+  
+  useEffect(() => {
+    if (section === 0 && userInteracted) {
+      audioRef2.current.pause();
+      audioRef2.current.currentTime = 0;
+      audioRef3.current.pause();
+      audioRef3.current.currentTime = 0;
+      audioRef1.current.play()
+    }
+    if (section === 1 && userInteracted) {
+      audioRef1.current.pause();
+      audioRef1.current.currentTime = 0;
+      audioRef3.current.pause();
+      audioRef3.current.currentTime = 0;
+      audioRef2.current.play()
+    }
+    if (section === 2 && userInteracted) {
+      audioRef1.current.pause();
+      audioRef1.current.currentTime = 0;
+      audioRef2.current.pause();
+      audioRef2.current.currentTime = 0;
+      audioRef3.current.play()
+    }
+  }, [section, userInteracted])
   
   useEffect(() => {
     const observerOptions = {
@@ -348,6 +447,8 @@ function Interface(props) {
     };
   }, []);
 
+
+
   return (
     <div className="sectionsContainer w-screen">
       <AboutSection menuOpened={menuOpened}/>
@@ -358,9 +459,20 @@ function Interface(props) {
         section={section}
         isAnimating={isAnimating}
         screenWidth={screenWidth}
+        isMuted={isMuted}
+        audioRef3={audioRef3}
       />
-      <ProjectsSection projectsState={projectsState} setProjectsState={setProjectsState} />
+      <ProjectsSection projectsState={projectsState} setProjectsState={setProjectsState} section={section} />
       <ContactSection/>
+      <audio ref={audioRef1} loop>
+        <source src={"./sounds/section1.mp3"} type="audio/mp3" />
+      </audio>
+      <audio ref={audioRef2} loop={false}>
+        <source src={"./sounds/section2.mp3"} type="audio/mp3" />
+      </audio>
+      <audio ref={audioRef3} loop={false} id="audioRef3">
+        <source src={"./sounds/section3.mp3"} type="audio/mp3" />
+      </audio>
     </div>
   );
 }

@@ -61,7 +61,7 @@ export const Experience = (props) => {
       animateCamera(cameraConfig)
     }
     else if (section === 2) {
-      let cameraConfig = {camera: [0, 2.7,-8], target: [0, 1.5, 4.2], framerMotionConfig, stiffness: 100,}
+      let cameraConfig = {camera: [0, 2.9,-8], target: [0, 1.5, 4.2], framerMotionConfig, stiffness: 100,}
       animateCamera(cameraConfig)
     }
     if (section !== 1) {
@@ -126,7 +126,7 @@ export const Experience = (props) => {
       <motion.group scale={[brainRatio, brainRatio, brainRatio]} position={[0, max768?1:0.5, 0]}>
         <Skills section={section} clickStates={clickStates}/>
       </motion.group>
-      <motion.group scale={[projectsRatio, projectsRatio, projectsRatio]} position={[0, viewport.width<viewport.height? (max768? 1.5: 1):0, 0]}>
+      <motion.group scale={[projectsRatio, projectsRatio, projectsRatio]} position={[0, viewport.width<viewport.height? (max768? 1.4: 1):0, 0]}>
         <MyProjects section={section} projectsState={projectsState} setVideoPosition={setVideoPosition} setScreenWidth={setScreenWidth}/>
       </motion.group>
     </>

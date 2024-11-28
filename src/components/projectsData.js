@@ -9,6 +9,7 @@ export const projects = [
         description: "",
         details: {
           explanation: "Web-base presentation of a residential project with various façade options and floor plans.",
+          demo: "https://v3d.net/14ke",
           links: {
             youtube: "https://youtu.be/vavk9-Xo-EI",
             linkedin: "https://www.linkedin.com/posts/mohammad-reza-aalaei_architecture-3dmodeling-userinterface-activity-7260409706999922689-zI9V?utm_source=share&utm_medium=member_desktop",
@@ -22,6 +23,7 @@ export const projects = [
         description: "",
         details: {
           explanation: "A tool to customize wardrobe designs in a web-based 3D environment.",
+          demo: "https://www.roomcanvas.online/",
           links: {
             youtube: "https://youtu.be/OgBMPAnhLAw",
             linkedin: "https://www.linkedin.com/posts/mohammad-reza-aalaei_3dconfigurator-3dabrdesign-wardrobe-activity-7191548699766886401-ICyU?utm_source=share&utm_medium=member_desktop",
