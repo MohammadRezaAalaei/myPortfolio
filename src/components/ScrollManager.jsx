@@ -38,27 +38,27 @@ export const ScrollManager = (props) => {
             if (curSection === 0 ) {
                 onSectionChange(1);
             }
-            if (data.scroll.current > 1.1 / (data.pages-1))
+            if (data.scroll.current > 1.01 / (data.pages-1))
             {
                 onSectionChange(2);
             }
             
-            if (data.scroll.current > 2.1 / (data.pages-1))
+            if (data.scroll.current > 2.01 / (data.pages-1))
             {   
                 onSectionChange(3);
             }
         }
 
         if (direction < 0) {
-            if (data.scroll.current < 2.97 / (data.pages-1))
+            if (data.scroll.current < 2.99 / (data.pages-1))
             {
                 onSectionChange(2);
             }
-            if (data.scroll.current < 1.97 / (data.pages-1))
+            if (data.scroll.current < 1.99 / (data.pages-1))
             {
                 onSectionChange(1);
             }
-            if (data.scroll.current < 0.97 / (data.pages-1))
+            if (data.scroll.current < 0.99 / (data.pages-1))
             {
                 onSectionChange(0);
             }
