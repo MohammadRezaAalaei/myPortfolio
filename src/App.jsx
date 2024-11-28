@@ -43,12 +43,10 @@ function App() {
         >
           <ScrollControls pages={4}>
             <ScrollManager section={section} onSectionChange={setSection} setIsAnimating={setIsAnimating}/>
-              <Suspense>
-                {isLoaded&&
-                <Experience section={section} menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} setVideoPosition={setVideoPosition} setScreenWidth={setScreenWidth} projectsLength={projectsLength}/>}
-              </Suspense>
+                
+                <Experience section={section} menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} setVideoPosition={setVideoPosition} setScreenWidth={setScreenWidth} projectsLength={projectsLength}/>
             <Scroll html>
-              {isLoaded&& <Interface menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} videoPosition={videoPosition} section={section} setSection={setSection} isAnimating={isAnimating} screenWidth={screenWidth} />}
+               <Interface menuOpened={menuOpened} clickStates={clickStates} setClickStates={setClickStates} projectsState={projectsState} setProjectsState={setProjectsState} videoPosition={videoPosition} section={section} setSection={setSection} isAnimating={isAnimating} screenWidth={screenWidth} />
             </Scroll>
           </ScrollControls>
         </Canvas>
