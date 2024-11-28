@@ -1,0 +1,30 @@
+
+.screen-size {
+  width: 100%;
+  height: auto;
+  /* max-width: 100%;
+  max-height: 100%; */
+}
+
+#video-container {
+    transform: translate(-50%, -50%);
+    height:auto; 
+    max-width:100%;
+    opacity: 0.7;
+}
+html, body {
+  /* height: 100%; */
+  /* overflow: hidden; */
+}
+
+.sectionsContainer {
+  /* height: 100vh; */
+  /* overflow-y: scroll; */
+  /* scroll-snap-type: y mandatory; */
+  /* scroll-behavior: smooth */
+}
+
+.sectionClass {
+  /* height: 100vh;  */
+  /* scroll-snap-align: start; */
+}
