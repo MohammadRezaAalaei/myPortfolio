@@ -5,10 +5,6 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three"
 import { motion } from "framer-motion-3d"
 
-import { BlendFunction, Resizer, KernelSize } from 'postprocessing'
-import { Selection, Select, EffectComposer, Outline } from '@react-three/postprocessing'
-import { color } from "framer-motion";
-
 export function Skills(props) {
   const { nodes, materials } = useGLTF('/models/brain/brain.gltf')
   const { section, clickStates } = props
