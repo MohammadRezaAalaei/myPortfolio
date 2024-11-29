@@ -10,7 +10,7 @@ import Player from '@vimeo/player';
 
 const Section = (props) => {
     const children = props.children;
-    const {mobileTop} = props
+    const {mobileTop, sectionId} = props
     const {viewport} = useThree()
     return (
         <motion.section className={` sectionClass
@@ -18,6 +18,7 @@ const Section = (props) => {
             flex flex-col items-start
             ${mobileTop? (viewport.width<viewport.height?'justify-start':'justify-start md:justify-center'): "justify-center"}
         `}
+        id={sectionId}
         initial = {{
             opacity: 0,
             y: 50,
@@ -38,9 +39,9 @@ const Section = (props) => {
 
 const AboutSection = (props) => {
   
-    const {menuOpened} = props;
+    const {menuOpened, setSection} = props;
     return (
-        <Section mobileTop={true}>
+        <Section mobileTop={true} sectionId={"aboutSection"}>
             <motion.div className={`mt-0 mb-32 md:mb-0 md:mt-20 md:ml-20 lg:mb-0 lg:mt-20`}
             animate={{
                 x: menuOpened ? -2000 : 0
@@ -85,6 +86,7 @@ const AboutSection = (props) => {
                             delay: 1.5
                         }
                     }}
+                    onClick={() => {setSection(3); document.getElementById("contactSection").scrollIntoView("smooth")}}
                 >
                     Contact me
                 </motion.button>
@@ -128,7 +130,7 @@ const SkillsSection = (props) => {
   };
 
   return (
-  <Section className="bg-gray-800 py-3 mb-10">
+  <Section className="bg-gray-800 py-3 mb-10" sectionId={"skillsSection"}>
     <div className="items-center justify-end h-screen text-white font-sans flex flex-col">
       {/* Header */}
       <header className="py-4 text-center">
@@ -281,8 +283,8 @@ const Videos = (props) => {
 const ProjectsSection = (props) => {
   const {projectsState, setProjectsState, section} = props
   return (
-    <Section>
-    <div className='min-h-full w-full justify-center items-end flex'>
+    <Section sectionId={"projectsSection"}>
+    <div className='min-h-full w-full justify-center items-end mb-10 flex'>
       <div className="items-end justify-center font-sans flex flex-row flex-wrap">
         {projects.map((category) => (
           category.projects.map((project) => (
@@ -306,7 +308,7 @@ const ProjectsSection = (props) => {
 
 const ContactSection = () => {
   return (
-    <Section>
+    <Section sectionId={"contactSection"}>
     <div className="h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl w-full flex flex-col md:flex-row h-auto justify-center items-center">
         {/* Portrait Image */}
@@ -322,7 +324,7 @@ const ContactSection = () => {
         <ContactForm/>
 
       </div>
-      <div className="text-white text-sm md:text-lg lg:text-xl absolute bottom-3">
+      <div className="text-white text-sm md:text-lg lg:text-xl absolute bottom-10">
         <p>© 2024 Mohammadreza Aalaei</p>
       </div>
     </div>
@@ -418,6 +420,14 @@ function Interface(props) {
       audioRef2.current.currentTime = 0;
       audioRef3.current.play()
     }
+    if (section === 3 && userInteracted) {
+      audioRef1.current.pause();
+      audioRef1.current.currentTime = 0;
+      audioRef2.current.pause();
+      audioRef2.current.currentTime = 0;
+      audioRef3.current.pause()
+      audioRef3.current.currentTime = 0;
+    }
   }, [section, userInteracted])
   
   useEffect(() => {
@@ -451,7 +461,7 @@ function Interface(props) {
 
   return (
     <div className="sectionsContainer w-screen">
-      <AboutSection menuOpened={menuOpened}/>
+      <AboutSection menuOpened={menuOpened} setSection={setSection}/>
       <SkillsSection clickStates={clickStates} setClickStates={setClickStates}/>
       <Videos
         videoPosition={videoPosition}
