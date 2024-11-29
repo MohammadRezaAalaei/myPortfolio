@@ -131,7 +131,7 @@ const SkillsSection = (props) => {
 
   return (
   <Section className="bg-gray-800 py-3 mb-10" sectionId={"skillsSection"}>
-    <div className="items-center justify-end h-screen text-white font-sans flex flex-col">
+    <div className="items-center mb-10 md:mb-0 justify-end h-screen text-white font-sans flex flex-col">
       {/* Header */}
       <header className="py-4 text-center">
         <h1 className="text-2xl xl:text-2xl font-bold">My Skills And Experties</h1>
@@ -481,7 +481,7 @@ function Interface(props) {
       <audio ref={audioRef3} loop={false} id="audioRef3">
         <source src={"./sounds/section3.mp3"} type="audio/mp3" />
       </audio>
-      <div className="text-white w-full justify-center flex text-sm md:text-lg lg:text-xl absolute bottom-5 z-50">
+      <div className="text-white w-full justify-center flex text-sm md:text-lg lg:text-xl absolute bottom-20 z-50">
         <p>© 2024 Mohammadreza Aalaei</p>
       </div>
     </div>
