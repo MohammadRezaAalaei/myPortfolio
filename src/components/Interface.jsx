@@ -71,7 +71,7 @@ const AboutSection = (props) => {
                         }
                     }}
                 >
-                    I'm a 3D Web Developer,a Programmer,a Researcher,  <br/> an Architect and a 3D designer.
+                    I'm a 3D Web Developer, a Programmer, a Researcher,  <br/> an Architect and a 3D designer.
                 </motion.p>
                 <motion.button className='bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full mt-8 xl:text-2xl'
                     initial = {{
