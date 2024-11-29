@@ -55,9 +55,9 @@ const AboutSection = (props) => {
                     <div className='text-4xl md:text-5xl mb-2'>
                         Hi, I'm
                     </div>
-                    <div className='bg-white text-black italic'> Mohammadreza Aalaei</div>
+                    <div className=' text-white italic'> Mohammadreza Aalaei</div>
                 </h1>
-                <motion.p className='text-lg text-white mt-4 xl:text-2xl'
+                <motion.p className='text-lg text-white mt-4 xl:text-2xl max-w-96'
                     initial = {{
                             opacity: 0,
                             y: 25,
@@ -71,7 +71,7 @@ const AboutSection = (props) => {
                         }
                     }}
                 >
-                    I'm a 3D Web Developer, a Programmer, a Researcher,  <br/> an Architect and a 3D designer.
+                    I'm a 3D Web Developer, a Programmer, a Researcher, an Architect and a 3D designer.
                 </motion.p>
                 <motion.button className='bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full mt-8 xl:text-2xl'
                     initial = {{
