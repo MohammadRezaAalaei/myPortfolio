@@ -481,7 +481,7 @@ function Interface(props) {
       <audio ref={audioRef3} loop={false} id="audioRef3">
         <source src={"./sounds/section3.mp3"} type="audio/mp3" />
       </audio>
-      <div className="text-white w-full justify-center flex text-sm md:text-lg lg:text-xl absolute bottom-20 z-50">
+      <div className={"text-white w-full justify-center text-sm md:text-lg lg:text-xl absolute bottom-20 md:bottom-5 z-50 " + (section===3?"flex":"hidden")}>
         <p>© 2024 Mohammadreza Aalaei</p>
       </div>
     </div>
