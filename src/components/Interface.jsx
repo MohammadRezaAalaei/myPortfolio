@@ -324,9 +324,7 @@ const ContactSection = () => {
         <ContactForm/>
 
       </div>
-      <div className="text-white text-sm md:text-lg lg:text-xl absolute bottom-10">
-        <p>© 2024 Mohammadreza Aalaei</p>
-      </div>
+
     </div>
     </Section>
   );
@@ -483,6 +481,9 @@ function Interface(props) {
       <audio ref={audioRef3} loop={false} id="audioRef3">
         <source src={"./sounds/section3.mp3"} type="audio/mp3" />
       </audio>
+      <div className="text-white w-full justify-center flex text-sm md:text-lg lg:text-xl absolute bottom-5 z-50">
+        <p>© 2024 Mohammadreza Aalaei</p>
+      </div>
     </div>
   );
 }
